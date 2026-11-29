@@ -9,13 +9,12 @@ import org.mockito.Mockito;
 
 import java.time.LocalDate;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PersonTest {
 
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 22);
-    private static final LocalDate VALID_DATE_OF_BIRTH = LocalDate.of(1984, 8, 10);
 
     private MockedStatic<LocalDate> mockedLocalDate;
 
@@ -36,7 +35,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("A person should be initialized with basic information")
-    void shouldInitializePerson(){
+    void shouldInitializePerson () {
 
         // Given
         String firstname = "Ryan";
@@ -51,5 +50,63 @@ public class PersonTest {
         assertEquals("Ryan", person.getFirstname());
         assertEquals("EGGOLD", person.getLastname());
         assertEquals(42, person.getAge());
+    }
+
+    @Test
+    @DisplayName("A firstname of exactly 3 characters should be rejected")
+    void shouldRejectFirstnameWithThreeCharacters() {
+        InitializationException exception = assertThrows(
+                InitializationException.class,
+                () -> new Person("Bob", "Eggold", VALID_DATE_OF_BIRTH));
+
+        assertEquals("firstname must be longer than 3 characters", exception.getMessage());
+    }
+
+    @Test
+    @DisplayName("A firstname of 4 characters should be accepted")
+    void shouldAcceptFirstnameWithFourCharacters() throws InitializationException {
+        assertNotNull(new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH));
+    }
+
+    @Test
+    @DisplayName("A firstname that is only long enough because of spaces should be rejected")
+    void shouldRejectFirstnameShortAfterTrim() {
+        assertThrows(InitializationException.class,
+                () -> new Person("  Bo  ", "Eggold", VALID_DATE_OF_BIRTH));
+    }
+
+    @Test
+    @DisplayName("A null firstname should be rejected")
+    void shouldRejectNullFirstname() {
+        InitializationException exception = assertThrows(
+                InitializationException.class,
+                () -> new Person(null, "Eggold", VALID_DATE_OF_BIRTH));
+
+        assertEquals("firstname must be longer than 3 characters", exception.getMessage());
+    }
+
+    // ---------- Constructor validation: lastname ----------
+
+    @Test
+    @DisplayName("A lastname of exactly 3 characters should be rejected")
+    void shouldRejectLastnameWithThreeCharacters() {
+        InitializationException exception = assertThrows(
+                InitializationException.class,
+                () -> new Person("Ryan", "Doe", VALID_DATE_OF_BIRTH));
+
+        assertEquals("lastname must be longer than 3 characters", exception.getMessage());
+    }
+
+    @Test
+    @DisplayName("A lastname of 4 characters should be accepted")
+    void shouldAcceptLastnameWithFourCharacters() throws InitializationException {
+        assertNotNull(new Person("Ryan", "Dole", VALID_DATE_OF_BIRTH));
+    }
+
+    @Test
+    @DisplayName("A null lastname should be rejected")
+    void shouldRejectNullLastname() {
+        assertThrows(InitializationException.class,
+                () -> new Person("Ryan", null, VALID_DATE_OF_BIRTH));
     }
 }
