@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class PersonTest {
 
     private static final LocalDate TODAY = LocalDate.of(2026, 11, 22);
+    private static final LocalDate VALID_DATE_OF_BIRTH = LocalDate.of(1984, 8, 10);
 
     private MockedStatic<LocalDate> mockedLocalDate;
 
@@ -35,7 +36,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("A person should be initialized with basic information")
-    void shouldInitializePerson () {
+    void shouldInitializePerson() {
 
         // Given
         String firstname = "Ryan";
@@ -93,7 +94,6 @@ public class PersonTest {
         InitializationException exception = assertThrows(
                 InitializationException.class,
                 () -> new Person("Ryan", "Doe", VALID_DATE_OF_BIRTH));
-
         assertEquals("lastname must be longer than 3 characters", exception.getMessage());
     }
 
