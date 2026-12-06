@@ -14,11 +14,11 @@ public class Person{
             String firstname,
             String lastname,
             LocalDate dateOfBirth) throws InitializationException {
-        if(firstname == null || firstname.strip().length() <= 3){
+        if(this.validateString(firstname)){
             throw new InitializationException("firstname must be longer than 3 characters");
         }
         this.firstname = firstname;
-        if(lastname == null || lastname.strip().length() <= 3){
+        if(this.validateString(lastname)){
             throw new InitializationException("lastname must be longer than 3 characters");
         }
         this.lastname = lastname;
@@ -35,5 +35,9 @@ public class Person{
 
     public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
+    }
+
+    private boolean validateString(String value){
+        return value == null || value.strip().length() <= 3;
     }
 }
