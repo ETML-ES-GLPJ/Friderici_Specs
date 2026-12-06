@@ -1,5 +1,6 @@
 package ch.etml.es.library.person;
 
+import ch.etml.es.library.person.PersonException.InitializationException;
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -12,8 +13,14 @@ public class Person{
     public Person(
             String firstname,
             String lastname,
-            LocalDate dateOfBirth) {
+            LocalDate dateOfBirth) throws InitializationException {
+        if(firstname == null || firstname.strip().length() <= 3){
+            throw new InitializationException("firstname must be longer than 3 characters");
+        }
         this.firstname = firstname;
+        if(lastname == null || lastname.strip().length() <= 3){
+            throw new InitializationException("lastname must be longer than 3 characters");
+        }
         this.lastname = lastname;
         this.dateOfBirth = dateOfBirth;
     }
