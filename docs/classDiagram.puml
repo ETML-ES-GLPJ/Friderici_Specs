@@ -1,14 +1,40 @@
 @startuml
-class PersonTest {
-    + shouldInitializePerson() : void
-}
+skinparam classAttributeIconSize 0
 
 class Person {
-    + Person(firstname : String, lastname : String, dateOfBirth : LocalDate)
-    + getFirstname() : String
-    + getLastname() : String
-    + getAge() : int
+    - firstname: String
+    - lastname: String
+    - dateOfBirth: LocalDate
+
+    + Person(firstname: String, lastname: String, dateOfBirth: LocalDate) throws InitializationException
+    + getFirstname(): String
+    + getLastname(): String
+    + getAge(): int
 }
 
-PersonTest ..> Person : <<uses>>
+class InitializationException {
+}
+
+class PersonException {
+}
+
+class Exception <<Java>>
+
+class LocalDate <<Java>>
+
+InitializationException --|> PersonException
+PersonException --|> Exception
+
+Person ..> InitializationException : throws
+Person --> LocalDate : uses
+
+note right of Person
+    Initialization rules:
+    - Firstname must contain more than 3 characters
+    - Lastname must contain more than 3 characters
+    - Null values are rejected
+    - Lastname is converted to uppercase
+    - Age is calculated from dateOfBirth
+end note
+
 @enduml

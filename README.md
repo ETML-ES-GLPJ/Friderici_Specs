@@ -17,6 +17,10 @@ There is deliberately no application entry point (main method).
 
 The project is driven and executed exclusively through automated test classes.
 
+## Class diagram
+
+![Class Diagram](./docs/classDiagram.png)
+
 ## Structure
 
 ```
@@ -30,15 +34,15 @@ Friderici/
     │   └── java/
     │       └── ch/etml/es/library/
     │           │
-    │           └── vehicle/
-    │               └── Vehicle.java
+    │           └── person/
+    │               └── Person.java
     │
     └── test/
         └── java/
             └── ch/etml/es/library/
                 │
-                └── vehicle/
-                    └── VehicleTest.java
+                └── person/
+                    └── PersonTest.java
 ```
 
 ## Development Approach
@@ -46,6 +50,8 @@ Friderici/
 The exercise follows the BDD approach, supported by the TDD development cycle.
 
 Each requirement should first be expressed through a test describing the expected behaviour.
+
+Link with the [Gitbook](https://etml-es-ngy.gitbook.io/glpj/theorie-et-concepts/les-tests).
 
 Tests should follow the Given / When / Then structure:
 
