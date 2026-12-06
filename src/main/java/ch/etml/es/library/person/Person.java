@@ -22,6 +22,9 @@ public class Person{
             throw new InitializationException("lastname must be longer than 3 characters");
         }
         this.lastname = lastname;
+        if(dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())){
+            throw new InitializationException("");
+        }
         this.dateOfBirth = dateOfBirth;
     }
 
@@ -33,8 +36,8 @@ public class Person{
         return this.lastname.toUpperCase();
     }
 
-    public LocalDate getDateOfBirth() throws Exception {
-        throw new Exception();
+    public LocalDate getDateOfBirth() {
+        return this.dateOfBirth;
     }
 
     public int getAge() {
