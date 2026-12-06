@@ -109,4 +109,35 @@ public class PersonTest {
         assertThrows(InitializationException.class,
                 () -> new Person("Ryan", null, VALID_DATE_OF_BIRTH));
     }
+
+    // ---------- Constructor validation: dateOfBirth ----------
+
+    @Test
+    @DisplayName("A future date of birth should be rejected")
+    void shouldRejectFutureDateOfBirth() {
+        LocalDate futureDate = TODAY.plusDays(1);
+
+        assertThrows(
+                InitializationException.class,
+                () -> new Person("Ryan", "Eggold", futureDate)
+        );
+    }
+
+    @Test
+    @DisplayName("A null date of birth should be rejected")
+    void shouldRejectNullDateOfBirth() {
+        assertThrows(
+                InitializationException.class,
+                () -> new Person("Ryan", "Eggold", null)
+        );
+    }
+
+    @Test
+    @DisplayName("Today's date should be accepted as date of birth")
+    void shouldAcceptTodayAsDateOfBirth() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", TODAY);
+
+        assertNotNull(person);
+        assertEquals(TODAY, person.getDateOfBirth());
+    }
 }
