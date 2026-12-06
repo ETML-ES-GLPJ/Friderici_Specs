@@ -1,21 +1,29 @@
 package ch.etml.es.library.person;
 
 import java.time.LocalDate;
+import java.time.Period;
 
 public class Person{
+
+    private String firstname;
+    private String lastname;
+    private LocalDate dateOfBirth;
+
     public Person(String firstname, String lastname, LocalDate dateOfBirth) throws Exception {
-        throw new Exception("Not implemented method");
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.dateOfBirth = dateOfBirth;
     }
 
     public String getFirstname() throws Exception {
-        throw new Exception("Not implemented method");
+        return this.firstname;
     }
 
     public String getLastname() throws Exception {
-        throw new Exception("Not implemented method");
+        return this.lastname.toUpperCase();
     }
 
     public int getAge() throws Exception {
-        throw new Exception("Not implemented method");
+        return Period.between(dateOfBirth, LocalDate.now()).getYears();
     }
 }
