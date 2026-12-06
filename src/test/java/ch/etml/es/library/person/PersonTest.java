@@ -140,4 +140,85 @@ public class PersonTest {
         assertNotNull(person);
         assertEquals(TODAY, person.getDateOfBirth());
     }
+
+    // ---------- Setter: firstname ----------
+
+    @Test
+    @DisplayName("Firstname should be updated")
+    void shouldSetFirstname() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+
+        person.setFirstname("Michael");
+
+        assertEquals("Michael", person.getFirstname());
+    }
+
+    @Test
+    @DisplayName("A null firstname should be rejected when setting")
+    void shouldRejectNullFirstnameWhenSetting() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+
+        assertThrows(
+                InitializationException.class,
+                () -> person.setFirstname(null)
+        );
+    }
+
+    // ---------- Setter: lastname ----------
+
+    @Test
+    @DisplayName("Lastname should be updated and converted to uppercase")
+    void shouldSetLastname() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+
+        person.setLastname("Smith");
+
+        assertEquals("SMITH", person.getLastname());
+    }
+
+    @Test
+    @DisplayName("A null lastname should be rejected when setting")
+    void shouldRejectNullLastnameWhenSetting() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+
+        assertThrows(
+                InitializationException.class,
+                () -> person.setLastname(null)
+        );
+    }
+
+    // ---------- Setter: dateOfBirth ----------
+
+    @Test
+    @DisplayName("Date of birth should be updated")
+    void shouldSetDateOfBirth() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+        LocalDate newDateOfBirth = LocalDate.of(1990, 5, 15);
+
+        person.setDateOfBirth(newDateOfBirth);
+
+        assertEquals(newDateOfBirth, person.getDateOfBirth());
+    }
+
+    @Test
+    @DisplayName("A future date of birth should be rejected when setting")
+    void shouldRejectFutureDateOfBirthWhenSetting() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+
+        assertThrows(
+                InitializationException.class,
+                () -> person.setDateOfBirth(TODAY.plusDays(1))
+        );
+    }
+
+    @Test
+    @DisplayName("A null date of birth should be rejected when setting")
+    void shouldRejectNullDateOfBirthWhenSetting() throws InitializationException {
+        Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
+
+        assertThrows(
+                InitializationException.class,
+                () -> person.setDateOfBirth(null)
+        );
+    }
 }
