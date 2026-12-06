@@ -1,5 +1,6 @@
 package ch.etml.es.library.person;
 
+import ch.etml.es.library.person.PersonException.InitializationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -57,7 +58,7 @@ public class PersonTest {
     @DisplayName("A firstname of exactly 3 characters should be rejected")
     void shouldRejectFirstnameWithThreeCharacters() {
         InitializationException exception = assertThrows(
-                InitializationException.class,
+                PersonException.InitializationException.class,
                 () -> new Person("Bob", "Eggold", VALID_DATE_OF_BIRTH));
 
         assertEquals("firstname must be longer than 3 characters", exception.getMessage());
