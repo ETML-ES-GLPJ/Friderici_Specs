@@ -146,7 +146,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("Firstname should be updated")
-    void shouldSetFirstname() throws InitializationException {
+    void shouldSetFirstname() throws Exception {
         Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
 
         person.setFirstname("Michael");
@@ -169,7 +169,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("Lastname should be updated and converted to uppercase")
-    void shouldSetLastname() throws InitializationException {
+    void shouldSetLastname() throws Exception {
         Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
 
         person.setLastname("Smith");
@@ -192,7 +192,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("Date of birth should be updated")
-    void shouldSetDateOfBirth() throws InitializationException {
+    void shouldSetDateOfBirth() throws Exception {
         Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
         LocalDate newDateOfBirth = LocalDate.of(1990, 5, 15);
 

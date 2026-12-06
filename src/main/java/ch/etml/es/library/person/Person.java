@@ -32,12 +32,24 @@ public class Person{
         return this.firstname;
     }
 
+    public void setFirstname(String value) throws Exception {
+        throw new Exception();
+    }
+
     public String getLastname() {
         return this.lastname.toUpperCase();
     }
 
+    public void setLastname(String value) throws Exception {
+        throw new Exception();
+    }
+
     public LocalDate getDateOfBirth() {
         return this.dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate value) throws Exception {
+        throw new Exception();
     }
 
     public int getAge() {
