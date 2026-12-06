@@ -33,6 +33,10 @@ public class Person{
         return this.lastname.toUpperCase();
     }
 
+    public LocalDate getDateOfBirth() throws Exception {
+        throw new Exception();
+    }
+
     public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
     }

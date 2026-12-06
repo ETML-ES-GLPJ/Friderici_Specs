@@ -135,7 +135,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("Today's date should be accepted as date of birth")
-    void shouldAcceptTodayAsDateOfBirth() throws InitializationException {
+    void shouldAcceptTodayAsDateOfBirth() throws Exception {
         Person person = new Person("Ryan", "Eggold", TODAY);
 
         assertNotNull(person);
