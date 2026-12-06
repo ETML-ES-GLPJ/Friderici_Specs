@@ -9,6 +9,7 @@ class Person {
     + Person(firstname: String, lastname: String, dateOfBirth: LocalDate) throws InitializationException
     + getFirstname(): String
     + getLastname(): String
+    + getDateOfBirth(): LocalDate
     + getAge(): int
 }
 
@@ -30,9 +31,9 @@ Person --> LocalDate : uses
 
 note right of Person
     Initialization rules:
-    - Firstname must contain more than 3 characters
-    - Lastname must contain more than 3 characters
-    - Null values are rejected
+    - Firstname/LastName must contain more than 3 characters
+    - Null values are rejected for all constructor arguments
+    - DateOfBirth can be in the future
     - Lastname is converted to uppercase
     - Age is calculated from dateOfBirth
 end note
