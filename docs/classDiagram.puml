@@ -7,9 +7,9 @@ class Person {
     - dateOfBirth: LocalDate
 
     + Person(firstname: String, lastname: String, dateOfBirth: LocalDate) throws InitializationException
-    + getFirstname(): String
-    + getLastname(): String
-    + getDateOfBirth(): LocalDate
+    + <get,set>Firstname(): String
+    + <get,set>Lastname(): String
+    + <get,set>DateOfBirth(): LocalDate
     + getAge(): int
 }
 
