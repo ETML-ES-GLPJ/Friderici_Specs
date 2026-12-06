@@ -37,7 +37,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("A person should be initialized with basic information")
-    void shouldInitializePerson() {
+    void shouldInitializePerson() throws InitializationException {
 
         // Given
         String firstname = "Ryan";
