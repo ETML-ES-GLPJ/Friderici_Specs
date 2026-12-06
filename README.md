@@ -17,6 +17,10 @@ There is deliberately no application entry point (main method).
 
 The project is driven and executed exclusively through automated test classes.
 
+## Class diagram
+
+![Class Diagram](./docs/classDiagram.png)
+
 ## Structure
 
 ```
