@@ -5,25 +5,28 @@ import java.time.Period;
 
 public class Person{
 
-    private String firstname;
-    private String lastname;
-    private LocalDate dateOfBirth;
+    private final String firstname;
+    private final String lastname;
+    private final LocalDate dateOfBirth;
 
-    public Person(String firstname, String lastname, LocalDate dateOfBirth) throws Exception {
+    public Person(
+            String firstname,
+            String lastname,
+            LocalDate dateOfBirth) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.dateOfBirth = dateOfBirth;
     }
 
-    public String getFirstname() throws Exception {
+    public String getFirstname() {
         return this.firstname;
     }
 
-    public String getLastname() throws Exception {
+    public String getLastname() {
         return this.lastname.toUpperCase();
     }
 
-    public int getAge() throws Exception {
+    public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
     }
 }
