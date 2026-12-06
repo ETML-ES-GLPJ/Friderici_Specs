@@ -203,7 +203,7 @@ public class PersonTest {
 
     @Test
     @DisplayName("A future date of birth should be rejected when setting")
-    void shouldRejectFutureDateOfBirthWhenSetting() throws InitializationException {
+    void shouldRejectFutureDateOfBirthWhenSetting() throws Exception {
         Person person = new Person("Ryan", "Eggold", VALID_DATE_OF_BIRTH);
 
         assertThrows(

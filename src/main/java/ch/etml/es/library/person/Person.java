@@ -6,50 +6,50 @@ import java.time.Period;
 
 public class Person{
 
-    private final String firstname;
-    private final String lastname;
-    private final LocalDate dateOfBirth;
+    private String firstname;
+    private String lastname;
+    private LocalDate dateOfBirth;
 
     public Person(
             String firstname,
             String lastname,
             LocalDate dateOfBirth) throws InitializationException {
-        if(this.validateString(firstname)){
-            throw new InitializationException("firstname must be longer than 3 characters");
-        }
-        this.firstname = firstname;
-        if(this.validateString(lastname)){
-            throw new InitializationException("lastname must be longer than 3 characters");
-        }
-        this.lastname = lastname;
-        if(dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now())){
-            throw new InitializationException("");
-        }
-        this.dateOfBirth = dateOfBirth;
+        this.setFirstname(firstname);
+        this.setLastname(lastname);
+        this.setDateOfBirth(dateOfBirth);
     }
 
     public String getFirstname() {
         return this.firstname;
     }
 
-    public void setFirstname(String value) throws Exception {
-        throw new Exception();
+    public void setFirstname(String value) throws InitializationException {
+        if(this.validateString(value)){
+            throw new InitializationException("firstname must be longer than 3 characters");
+        }
+        this.firstname = value;
     }
 
     public String getLastname() {
         return this.lastname.toUpperCase();
     }
 
-    public void setLastname(String value) throws Exception {
-        throw new Exception();
+    public void setLastname(String value) throws InitializationException {
+        if(this.validateString(value)){
+            throw new InitializationException("lastname must be longer than 3 characters");
+        }
+        this.lastname = value;
     }
 
     public LocalDate getDateOfBirth() {
         return this.dateOfBirth;
     }
 
-    public void setDateOfBirth(LocalDate value) throws Exception {
-        throw new Exception();
+    public void setDateOfBirth(LocalDate value) throws InitializationException {
+        if(value == null || value.isAfter(LocalDate.now())){
+            throw new InitializationException("");
+        }
+        this.dateOfBirth = value;
     }
 
     public int getAge() {
