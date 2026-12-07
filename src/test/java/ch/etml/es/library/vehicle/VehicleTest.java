@@ -130,11 +130,11 @@ public class VehicleTest {
         assertEquals(1886, vehicle.getYear());
     }
 
-    // ---------- Constructor validation: km ----------
+    // ---------- Constructor validation: mileage ----------
 
     @Test
     @DisplayName("A negative mileage should be rejected")
-    void shouldRejectNegativeKm() {
+    void shouldRejectNegativeMileage() {
         assertThrows(
                 InitializationException.class,
                 () -> new Vehicle(VALID_REGISTRATION, VALID_BRAND, VALID_YEAR, -1)
@@ -143,7 +143,7 @@ public class VehicleTest {
 
     @Test
     @DisplayName("A zero mileage should be accepted")
-    void shouldAcceptZeroKm() throws InitializationException {
+    void shouldAcceptZeroMileage() throws InitializationException {
         Vehicle vehicle = new Vehicle(
                 VALID_REGISTRATION, VALID_BRAND, VALID_YEAR, 0
         );
