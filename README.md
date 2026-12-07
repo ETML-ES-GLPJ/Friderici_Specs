@@ -24,25 +24,17 @@ The project is driven and executed exclusively through automated test classes.
 ## Structure
 
 ```
-Friderici/
+ch.etml.es.library
 │
-├── pom.xml
-├── README.md
+├── person
+│   ├── Person.java
+│   └── PersonException.java
+│       └── InitializationException (nested class)
 │
-└── src/
-    ├── main/
-    │   └── java/
-    │       └── ch/etml/es/library/
-    │           │
-    │           └── person/
-    │               └── Person.java
-    │
-    └── test/
-        └── java/
-            └── ch/etml/es/library/
-                │
-                └── person/
-                    └── PersonTest.java
+└── vehicle
+    ├── Vehicle.java
+    └── VehicleException.java
+        └── InitializationException (nested class)
 ```
 
 ## Development Approach
