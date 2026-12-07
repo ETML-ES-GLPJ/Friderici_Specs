@@ -1,41 +1,58 @@
 @startuml
 skinparam classAttributeIconSize 0
 
-class Person {
-    - firstname: String
-    - lastname: String
-    - dateOfBirth: LocalDate
+package "java"{
 
-    + Person(firstname: String, lastname: String, dateOfBirth: LocalDate) throws InitializationException
-    + <get,set>Firstname(): String
-    + <get,set>Lastname(): String
-    + <get,set>DateOfBirth(): LocalDate
-    + getAge(): int
+    class Exception
+
+    package "person" {
+
+        class Person {
+            - firstname: String
+            - lastname: String
+            - dateOfBirth: LocalDate
+
+            + Person(firstname: String, lastname: String, dateOfBirth: LocalDate)
+            + <get,set>Firstname(): String
+            + <get,set>Lastname(): String
+            + <get,set>DateOfBirth(): LocalDate
+            + <get>Age(): int
+        }
+
+        class PersonException
+        class InitializationException
+
+        InitializationException --|> PersonException
+        PersonException --|> java.Exception
+
+        Person ..> InitializationException : throws
+    }
+
+    package "vehicle" {
+
+        class Vehicle {
+            - registration: String
+            - brand: String
+            - year: int
+            - mileage: int
+
+            + Vehicle(registration: String, brand: String, year: int, mileage: int)
+            + <get,set>Registration(): String
+            + <get,set>Brand(): String
+            + <get,set>Year(): int
+            + <get,set>Mileage(): int
+        }
+
+        class VehicleException
+        class InitializationException
+
+        InitializationException --|> VehicleException
+        VehicleException --|> java.Exception
+
+        Vehicle ..> InitializationException : throws
+    }
+
 }
 
-class InitializationException {
-}
-
-class PersonException {
-}
-
-class Exception <<Java>>
-
-class LocalDate <<Java>>
-
-InitializationException --|> PersonException
-PersonException --|> Exception
-
-Person ..> InitializationException : throws
-Person --> LocalDate : uses
-
-note right of Person
-    Initialization rules:
-    - Firstname/LastName must contain more than 3 characters
-    - Null values are rejected for all constructor arguments
-    - DateOfBirth can be in the future
-    - Lastname is converted to uppercase
-    - Age is calculated from dateOfBirth
-end note
 
 @enduml
