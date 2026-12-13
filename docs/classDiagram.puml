@@ -19,13 +19,29 @@ package "java"{
             + <get>Age(): int
         }
 
-        class PersonException
-        class InitializationException
+        class Driver {
+            - truckLicence: boolean
+            - reservedTrucks: List<Vehicle>
 
-        InitializationException --|> PersonException
+            + Driver(firstname: String, lastname: String, dateOfBirth: LocalDate, truckLicence: boolean)
+            + hasTruckLicence(): boolean
+            + reserveTruck(truck: Vehicle): void
+            + <get>ReservedTrucks(): List<Vehicle>
+        }
+
+        class PersonException
+        class "InitializationException" as PersonInitializationException
+        class ReservationException
+
+        Driver --|> Person
+
+        PersonInitializationException --|> PersonException
+        ReservationException --|> PersonException
         PersonException --|> java.Exception
 
-        Person ..> InitializationException : throws
+        Person ..> PersonInitializationException : throws
+        Driver ..> PersonInitializationException : throws
+        Driver ..> ReservationException : throws
     }
 
     package "vehicle" {
@@ -44,15 +60,15 @@ package "java"{
         }
 
         class VehicleException
-        class InitializationException
+        class "InitializationException" as VehicleInitializationException
 
-        InitializationException --|> VehicleException
+        VehicleInitializationException --|> VehicleException
         VehicleException --|> java.Exception
 
-        Vehicle ..> InitializationException : throws
+        Vehicle ..> VehicleInitializationException : throws
     }
 
+    Driver --> "0..*" Vehicle : reservedTrucks
 }
-
 
 @enduml

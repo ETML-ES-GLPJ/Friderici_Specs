@@ -1,0 +1,25 @@
+@startuml
+actor Caller
+participant ":Driver" as Driver
+participant ":List<Vehicle>" as Trucks
+participant ":ReservationException" as Exception
+
+Caller -> Driver : reserveTruck(truck)
+activate Driver
+
+alt truckLicence == false
+    Driver -> Exception ** : new ReservationException\n("a truck licence is required to reserve a truck")
+    Driver --> Caller : throws ReservationException
+else truck == null
+    Driver -> Exception ** : new ReservationException\n("truck must not be null")
+    Driver --> Caller : throws ReservationException
+else valid reservation
+    Driver -> Trucks : add(truck)
+    activate Trucks
+    Trucks --> Driver
+    deactivate Trucks
+    Driver --> Caller
+end
+
+deactivate Driver
+@enduml
